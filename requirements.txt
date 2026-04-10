@@ -1,0 +1,10 @@
+langchain==0.1.16 
+langchain-community 
+langchain-groq
+groq
+pandas
+streamlit
+PyPDF2
+python-dotenv
+sentence-transformers
+faiss-cpu

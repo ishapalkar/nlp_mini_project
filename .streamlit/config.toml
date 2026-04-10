@@ -1,0 +1,4 @@
+[server]
+# Prevent Streamlit from inspecting lazy transformer submodules
+# that reference optional vision dependencies like torchvision.
+fileWatcherType = "none"
