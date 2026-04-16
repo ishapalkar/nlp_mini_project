@@ -8,3 +8,7 @@ PyPDF2
 python-dotenv
 sentence-transformers
 faiss-cpu
+plotly
+matplotlib
+seaborn
+numpy

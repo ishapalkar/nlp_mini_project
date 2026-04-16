@@ -23,8 +23,10 @@ CLASSIFICATION_SYSTEM_PROMPT = (
 )
 
 SUMMARY_SYSTEM_PROMPT = (
-    "You summarize legal clauses in one simple line. "
-    "Return only one concise sentence."
+    "You are a legal clause summarizer. "
+    "Return a detailed summary in exactly 6-7 short lines. "
+    "Each line should cover one key aspect: purpose, obligations, rights, conditions, timeline/payment/termination impact, risks, and practical implication. "
+    "Use plain language and do not add a heading."
 )
 
 RISK_SYSTEM_PROMPT = (
@@ -73,16 +75,17 @@ def classify_tool(context: str) -> str:
 
 @tool("summarize_tool")
 def summarize_tool(context: str) -> str:
-    """Generate one-line simple summary for a clause."""
+    """Generate a detailed 6-7 line summary for a clause."""
     prompt = (
-        "Summarize this legal clause in one simple line using only the provided context.\n\n"
+        "Summarize this legal clause in exactly 6-7 lines using only the provided context.\n"
+        "Keep each line concise and specific.\n\n"
         f"Context:\n{context}"
     )
     return call_groq(
         prompt=prompt,
         system_prompt=SUMMARY_SYSTEM_PROMPT,
         temperature=0.2,
-        max_tokens=80,
+        max_tokens=220,
     )
 
 
